@@ -48,6 +48,7 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
     const timerRef = React.useRef<number | null>(null);
     const isDestroyedRef = React.useRef(false);
     const accumulatedTextRef = React.useRef("");
+    const speakingTextRef = React.useRef("");
     const resetSignalRef = React.useRef(props.resetSignal);
 
     const propsRef = React.useRef(props);
@@ -114,6 +115,17 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
     const stopRecording = (): void => {
         if (!recognizerRef.current) return;
         propsRef.current.onStateChanged("Stopping");
+
+        // Commit any in-progress interim text to SpokenText
+        const interim = speakingTextRef.current;
+        if (interim) {
+            accumulatedTextRef.current = accumulatedTextRef.current
+                ? `${accumulatedTextRef.current} ${interim}`
+                : interim;
+            propsRef.current.onSpokenTextChanged(accumulatedTextRef.current);
+            speakingTextRef.current = "";
+        }
+
         disposeRecognizer();
         clearTimer();
         setIsRecording(false);
@@ -153,6 +165,7 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
             recognizer.recognizing = (_sender, event) => {
                 if (isDestroyedRef.current) return;
                 setIsRecognizing(true);
+                speakingTextRef.current = event.result.text;
                 propsRef.current.onStateChanged("Recognizing");
                 propsRef.current.onSpeakingTextChanged(event.result.text);
                 propsRef.current.onRecognizing?.();
@@ -161,6 +174,7 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
             recognizer.recognized = (_sender, event) => {
                 if (isDestroyedRef.current) return;
                 setIsRecognizing(false);
+                speakingTextRef.current = "";
                 if (event.result.reason === SpeechSDK.ResultReason.RecognizedSpeech && event.result.text) {
                     accumulatedTextRef.current = accumulatedTextRef.current
                         ? `${accumulatedTextRef.current} ${event.result.text}`

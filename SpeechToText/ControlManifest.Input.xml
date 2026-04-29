@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="SttControl" constructor="SpeechToText" version="0.0.2" display-name-key="SpeechToText" description-key="Speech to Text control using Azure Speech Services" control-type="virtual">
+  <control namespace="SttControl" constructor="SpeechToText" version="0.0.3" display-name-key="SpeechToText" description-key="Speech to Text control using Azure Speech Services" control-type="virtual">
     <external-service-usage enabled="true">
       <domain>cognitiveservices.azure.com</domain>
       <domain>speech.microsoft.com</domain>
