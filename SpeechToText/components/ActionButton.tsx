@@ -4,24 +4,16 @@ export interface IActionButtonProps {
     isRecording: boolean;
     color: string;
     size: number; // diameter of the circle
-    onClick: () => void;
 }
 
-export const ActionButton: React.FC<IActionButtonProps> = ({ isRecording, color, size, onClick }) => {
+export const ActionButton: React.FC<IActionButtonProps> = ({ isRecording, color, size }) => {
     const radius = size / 2;
     // Icon sizing proportional to button
     const iconScale = size / 48; // 48 is original design circle diameter (r=24)
 
     return (
-        <g
-            onClick={onClick}
-            style={{ cursor: "pointer" }}
-            role="button"
-            aria-label={isRecording ? "Stop recording" : "Start recording"}
-        >
+        <g>
             <circle cx={radius} cy={radius} r={radius} fill={color} />
-            {/* Hover hit-area extends slightly beyond circle for easier clicking */}
-            <circle cx={radius} cy={radius} r={radius * 1.05} fill="transparent" />
 
             {isRecording ? (
                 /* Stop icon — white rounded square */

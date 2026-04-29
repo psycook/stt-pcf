@@ -32,6 +32,8 @@ export class SpeechToText implements ComponentFramework.ReactControl<IInputs, IO
             height: context.mode.allocatedHeight ?? 64,
             buttonColor: context.parameters.ButtonColor?.raw ?? "",
             waveColor: context.parameters.WaveColor?.raw ?? "",
+            backgroundColor: context.parameters.BackgroundColor?.raw ?? "",
+            borderColor: context.parameters.BorderColor?.raw ?? "",
             resetOnStart: context.parameters.ResetOnStart?.raw ?? true,
             resetSignal: context.parameters.ResetSignal?.raw ?? false,
 

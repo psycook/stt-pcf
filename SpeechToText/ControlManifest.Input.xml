@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="SttControl" constructor="SpeechToText" version="0.0.1" display-name-key="SpeechToText" description-key="Speech to Text control using Azure Speech Services" control-type="virtual">
+  <control namespace="SttControl" constructor="SpeechToText" version="0.0.2" display-name-key="SpeechToText" description-key="Speech to Text control using Azure Speech Services" control-type="virtual">
     <external-service-usage enabled="true">
       <domain>cognitiveservices.azure.com</domain>
       <domain>speech.microsoft.com</domain>
@@ -14,6 +14,8 @@
     <!-- Appearance -->
     <property name="ButtonColor" display-name-key="Button Color" description-key="Hex color for the action button (e.g. #5E27A1)" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="WaveColor" display-name-key="Wave Color" description-key="Hex color for the wave visualizer bars (e.g. #5E27A1)" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="BackgroundColor" display-name-key="Background Color" description-key="Hex color for the pill background (e.g. #D9D9D9)" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="BorderColor" display-name-key="Border Color" description-key="Hex color for the pill border (e.g. #7C7C7C)" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="ResetOnStart" display-name-key="Reset On Start" description-key="When true, clears spoken text each time recording starts. When false, new speech appends to existing text." of-type="TwoOptions" usage="input" required="false" />
     <property name="ResetSignal" display-name-key="Reset Signal" description-key="Toggle this value (e.g. Not(Self.ResetSignal)) to reset the control to idle and clear all text." of-type="TwoOptions" usage="input" required="false" />
 
@@ -38,7 +40,7 @@
       <code path="index.ts" order="1" />
       <css path="css/SpeechToText.css" order="1" />
       <platform-library name="React" version="16.14.0" />
-      <platform-library name="Fluent" version="9.68.0" />
+      <platform-library name="Fluent" version="9.46.2" />
     </resources>
   </control>
 </manifest>

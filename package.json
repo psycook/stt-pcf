@@ -2,6 +2,9 @@
   "name": "pcf-project",
   "version": "1.0.0",
   "description": "Project containing your PowerApps Component Framework (PCF) control.",
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "build": "pcf-scripts build",
     "clean": "pcf-scripts clean",
@@ -13,7 +16,7 @@
     "refreshTypes": "pcf-scripts refreshTypes"
   },
   "dependencies": {
-    "@fluentui/react-components": "9.68.0",
+    "@fluentui/react-components": "9.46.2",
     "microsoft-cognitiveservices-speech-sdk": "^1.49.0",
     "react": "16.14.0",
     "react-dom": "16.14.0"

@@ -12,6 +12,8 @@ export interface ISpeechToTextComponentProps {
     height: number;
     buttonColor: string;
     waveColor: string;
+    backgroundColor: string;
+    borderColor: string;
     resetOnStart: boolean;
     resetSignal: boolean;
     onSpeakingTextChanged: (text: string) => void;
@@ -29,9 +31,9 @@ export interface ISpeechToTextComponentProps {
     onError?: () => void;
 }
 
-const GRAY_FILL = "#D9D9D9";
-const GRAY_STROKE = "#7C7C7C";
 const DEFAULT_COLOR = "#3366CC"; // web-safe blue
+const DEFAULT_BG = "#D9D9D9";
+const DEFAULT_BORDER = "#7C7C7C";
 
 const isValidColor = (value: string): boolean =>
     /^#([0-9A-Fa-f]{3}){1,2}$/.test(value);
@@ -252,6 +254,8 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
     const h = Math.max(props.height, 32);
     const buttonColor = isValidColor(props.buttonColor) ? props.buttonColor : DEFAULT_COLOR;
     const waveColor = isValidColor(props.waveColor) ? props.waveColor : DEFAULT_COLOR;
+    const bgColor = isValidColor(props.backgroundColor) ? props.backgroundColor : DEFAULT_BG;
+    const borderColor = isValidColor(props.borderColor) ? props.borderColor : DEFAULT_BORDER;
 
     const padding = h * 0.125;
     const buttonDiameter = h - padding * 2;
@@ -290,6 +294,7 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
                 viewBox={`0 0 ${w} ${h}`}
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                style={{ pointerEvents: "none" }}
             >
                 {/* Pill-shaped background */}
                 <rect
@@ -298,17 +303,16 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
                     width={w - 1}
                     height={h - 1}
                     rx={h / 2}
-                    fill={GRAY_FILL}
-                    stroke={GRAY_STROKE}
+                    fill={bgColor}
+                    stroke={borderColor}
                 />
 
-                {/* Action button (mic / stop) */}
+                {/* Action button (mic / stop) — visual only */}
                 <g transform={`translate(${buttonX}, ${padding})`}>
                     <ActionButton
                         isRecording={isRecording}
                         color={buttonColor}
                         size={buttonDiameter}
-                        onClick={handleClick}
                     />
                 </g>
 
@@ -332,6 +336,32 @@ export const SpeechToTextComponent: React.FC<ISpeechToTextComponentProps> = (pro
                     height={waveHeight}
                 />
             </svg>
+
+            {/* HTML button overlay — handles clicks reliably in Canvas Apps */}
+            <button
+                type="button"
+                aria-label={isRecording ? "Stop recording" : "Start recording"}
+                onPointerDown={(e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    handleClick();
+                }}
+                style={{
+                    position: "absolute",
+                    left: buttonX,
+                    top: padding,
+                    width: buttonDiameter,
+                    height: buttonDiameter,
+                    borderRadius: "50%",
+                    border: "none",
+                    background: "transparent",
+                    cursor: "pointer",
+                    padding: 0,
+                    margin: 0,
+                    outline: "none",
+                    zIndex: 1,
+                }}
+            />
 
             {errorMessage && <div className="stt-error">{errorMessage}</div>}
         </div>
