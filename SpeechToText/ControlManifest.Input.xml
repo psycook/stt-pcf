@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="SttControl" constructor="SpeechToText" version="0.0.1" display-name-key="SpeechToText" description-key="Speech to Text control using Azure Speech Services" control-type="virtual">
+    <external-service-usage enabled="true">
+      <domain>cognitiveservices.azure.com</domain>
+      <domain>speech.microsoft.com</domain>
+    </external-service-usage>
+
+    <!-- Azure Speech Service configuration (input) -->
+    <property name="AzureSpeechKey" display-name-key="Azure Speech Key" description-key="Azure Speech Service subscription key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="AzureSpeechRegion" display-name-key="Azure Speech Region" description-key="Azure Speech Service region (e.g. eastus)" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Language" display-name-key="Language" description-key="Speech recognition language code (e.g. en-US). Defaults to en-US." of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Appearance -->
+    <property name="ButtonColor" display-name-key="Button Color" description-key="Hex color for the action button (e.g. #5E27A1)" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="WaveColor" display-name-key="Wave Color" description-key="Hex color for the wave visualizer bars (e.g. #5E27A1)" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ResetOnStart" display-name-key="Reset On Start" description-key="When true, clears spoken text each time recording starts. When false, new speech appends to existing text." of-type="TwoOptions" usage="input" required="false" />
+    <property name="ResetSignal" display-name-key="Reset Signal" description-key="Toggle this value (e.g. Not(Self.ResetSignal)) to reset the control to idle and clear all text." of-type="TwoOptions" usage="input" required="false" />
+
+    <!-- Output properties exposed to Power Platform -->
+    <property name="SpeakingText" display-name-key="Speaking Text" description-key="Interim recognition text updated while the user is speaking" of-type="SingleLine.Text" usage="output" />
+    <property name="SpokenText" display-name-key="Spoken Text" description-key="Final accumulated recognized speech text" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="CurrentState" display-name-key="Current State" description-key="Current lifecycle state: Idle, Starting, SessionStarted, Listening, Recognizing, Recognized, Canceled, Error, Stopping, SessionStopped" of-type="SingleLine.Text" usage="output" />
+
+    <!-- Events -->
+    <event name="OnRecordingStarted" display-name-key="On Recording Started" description-key="Fired when the user starts recording" />
+    <event name="OnRecordingStopped" display-name-key="On Recording Stopped" description-key="Fired when the user stops recording" />
+    <event name="OnRecognizing" display-name-key="On Recognizing" description-key="Fired on each interim speech recognition result" />
+    <event name="OnSpeechRecognized" display-name-key="On Speech Recognized" description-key="Fired each time a speech phrase is finalized" />
+    <event name="OnSpeechStartDetected" display-name-key="On Speech Start Detected" description-key="Fired when speech audio is first detected" />
+    <event name="OnSpeechEndDetected" display-name-key="On Speech End Detected" description-key="Fired when speech audio is no longer detected" />
+    <event name="OnSessionStarted" display-name-key="On Session Started" description-key="Fired when the Azure Speech session begins" />
+    <event name="OnSessionStopped" display-name-key="On Session Stopped" description-key="Fired when the Azure Speech session ends" />
+    <event name="OnCanceled" display-name-key="On Canceled" description-key="Fired when recognition is canceled (timeout, mic lost, etc.)" />
+    <event name="OnError" display-name-key="On Error" description-key="Fired when a speech recognition error occurs" />
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/SpeechToText.css" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.68.0" />
+    </resources>
+  </control>
+</manifest>

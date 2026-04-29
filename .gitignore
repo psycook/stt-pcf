@@ -1,0 +1,49 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+
+# generated manifest types (regenerated on build)
+**/generated/
+
+# PCF build output
+/out/
+/bundle/
+
+# MSBuild output directories
+/bin/
+/obj/
+
+# Solution build output
+*.zip
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# Visual Studio
+/.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# VS Code
+/.vscode/
+
+# JetBrains IDEs
+/.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# npm
+npm-debug.log*
+
+# TypeScript incremental compilation
+*.tsbuildinfo
